@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {User} from '../../../model/User';
-import {DataService} from '../../../services/data.service';
+import {UserService} from '../../../services/user.service';
 import {AsyncPipe, CurrencyPipe} from '@angular/common';
 import {PaginationComponent} from '../../organisms/pagination/pagination.component';
 import {PaginatedResponse} from '../../../model/UserData';

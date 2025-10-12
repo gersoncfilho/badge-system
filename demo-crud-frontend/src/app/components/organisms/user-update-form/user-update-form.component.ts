@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output} from '@angular/core';
-import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormBuilder, FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
 import {User} from '../../../model/User';
 import {InputFieldComponent} from '../../molecules/input-field-component/input-field.component';
 
@@ -9,7 +9,7 @@ import {InputFieldComponent} from '../../molecules/input-field-component/input-f
   imports: [ReactiveFormsModule, InputFieldComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './user-update-form.component.html',
-  styleUrl: './user-update-form.component.css'
+  styleUrls: ['./user-update-form.component.css']
 })
 export class UserUpdateFormComponent {
   private fb = inject(FormBuilder);
@@ -20,7 +20,6 @@ export class UserUpdateFormComponent {
     this.form.patchValue({
       ...v,
     });
-    // Keep id non-editable
     this.form.controls.id.disable();
   }
 
@@ -54,6 +53,7 @@ export class UserUpdateFormComponent {
     const value = {
       ...this.form.getRawValue(),
     } as User;
+    console.log(value);
     this.submitted.emit(value);
   }
 

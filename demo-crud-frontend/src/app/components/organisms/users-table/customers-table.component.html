@@ -80,7 +80,7 @@
           </td>
           <td class="px-6 py-4 text-right">
             <a (click)="editUser(user)" class="font-medium text-blue-600 dark:text-blue-500 hover:underline cursor-pointer">Edit</a>
-            <a (click)="deleteUser(user.id)" class="font-medium text-blue-600 dark:text-blue-500 hover:underline ml-5">Delete</a>
+            <a (click)="openDeleteConfirmation(user)" class="font-medium text-blue-600 dark:text-blue-500 hover:underline ml-5 cursor-pointer">Delete</a>
           </td>
         </tr>
       }
@@ -98,3 +98,14 @@
   <app-user-update-form [user]="selectedUser()" (submitted)="updateUser($event)" (cancel)="closeModal()"></app-user-update-form>
 
 </app-modal>
+
+<app-generic-confirmation-modal
+  [isOpen]="isDeleteConfirmOpen"
+  (confirm)="confirmDelete()"
+  (cancel)="cancelDelete()"
+  (closed)="closeDeleteConfirm()"
+  [title]="'Delete user'"
+  [message]="'Are you sure you want to delete ' + (userToDeleteName || 'this user') + '?'"
+  [confirmLabel]="'Delete'"
+  [cancelLabel]="'Cancel'">
+</app-generic-confirmation-modal>

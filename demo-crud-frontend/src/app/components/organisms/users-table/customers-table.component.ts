@@ -1,10 +1,11 @@
 import {Component, OnInit, signal} from '@angular/core';
 import {PaginatedResponse} from '../../../model/UserData';
-import {DataService} from '../../../services/data.service';
+import {UserService} from '../../../services/user.service';
 import {CurrencyPipe} from '@angular/common';
 import {User} from '../../../model/User';
 import {ModalComponent} from '../generic-modal/generic-modal.component';
 import {UserUpdateFormComponent} from '../user-update-form/user-update-form.component';
+import {GenericConfirmationModalComponent} from '../generic-confirmation-modal/generic-confirmation-modal.component';
 
 @Component({
   selector: 'app-customers-table',
@@ -12,7 +13,8 @@ import {UserUpdateFormComponent} from '../user-update-form/user-update-form.comp
   imports: [
     CurrencyPipe,
     ModalComponent,
-    UserUpdateFormComponent
+    UserUpdateFormComponent,
+    GenericConfirmationModalComponent
   ],
   templateUrl: './customers-table.component.html',
   styleUrl: './customers-table.component.scss'
@@ -20,6 +22,10 @@ import {UserUpdateFormComponent} from '../user-update-form/user-update-form.comp
 export class CustomersTableComponent implements OnInit {
 
   isModalOpen = false;
+
+  isDeleteConfirmOpen = false;
+  userToDeleteId: number | null = null;
+  userToDeleteName: string | null = null;
 
   selectedUser = signal<User | null>(null);
 
@@ -54,7 +60,7 @@ export class CustomersTableComponent implements OnInit {
 
   errorMessage = '';
 
-  constructor(private dataService: DataService) {
+  constructor(private userService: UserService) {
   }
 
   ngOnInit() {
@@ -62,7 +68,7 @@ export class CustomersTableComponent implements OnInit {
   }
 
   private getUsers(page?: number, pageSize?: number) {
-    this.dataService.getAllUsers(page, pageSize).subscribe({
+    this.userService.getAllUsers(page, pageSize).subscribe({
       next: data => {
         this.usersResponse = data;
       },
@@ -80,16 +86,40 @@ export class CustomersTableComponent implements OnInit {
     this.selectedUser.set(null);
   }
 
-  deleteUser(id: number) {
-    this.dataService.deleteUser(id).subscribe({
-      next: data => {
+  openDeleteConfirmation(user: User) {
+    this.userToDeleteId = user.id;
+    this.userToDeleteName = user.name;
+    this.isDeleteConfirmOpen = true;
+  }
+
+  closeDeleteConfirm() {
+    this.isDeleteConfirmOpen = false;
+    this.userToDeleteId = null;
+    this.userToDeleteName = null;
+  }
+
+  cancelDelete() {
+    this.closeDeleteConfirm();
+  }
+
+  confirmDelete() {
+    if (this.userToDeleteId === null) {
+      return;
+    }
+    const id = this.userToDeleteId;
+    this.userService.deleteUser(id).subscribe({
+      next: () => {
         this.getUsers(1, 10);
+        this.closeDeleteConfirm();
+      },
+      error: () => {
+        this.closeDeleteConfirm();
       }
-    })
+    });
   }
 
   updateUser(user: User) {
-    // Placeholder for update logic; ensures template binding compiles and modal closes
+
     this.closeModal();
   }
 }

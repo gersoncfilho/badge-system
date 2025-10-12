@@ -9,7 +9,7 @@ import {ToastService} from './toast.service';
 @Injectable({
   providedIn: 'root'
 })
-export class DataService {
+export class UserService {
 
   private apiUrl = "http://localhost:9090/api/users";
 
@@ -34,7 +34,7 @@ export class DataService {
     return this.http.delete<User>(`${this.apiUrl}/delete/${id}`)
       .pipe(
         tap(_ => {
-          this.toastService.show('Usuário deletado com sucesso!', 'success')
+          this.toastService.show('User deleted successfully!', 'success')
         }),
         catchError(this.handleError)
       )
