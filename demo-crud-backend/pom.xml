@@ -58,12 +58,16 @@
             <artifactId>mapstruct</artifactId>
             <version>${mapstruct.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.5.0</version>
+        </dependency>
     </dependencies>
 
     <build>
         <plugins>
 
-            <!-- Garantir uso do JDK correto via toolchains -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-toolchains-plugin</artifactId>
@@ -84,7 +88,6 @@
                 </configuration>
             </plugin>
 
-            <!-- Compilador configurado para JDK 22 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -111,7 +114,6 @@
                 </configuration>
             </plugin>
 
-            <!-- Evitar compilar com JDK errado -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
@@ -137,5 +139,4 @@
 
         </plugins>
     </build>
-
 </project>
