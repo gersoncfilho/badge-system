@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="DemoCrudBackendApplication" type="Application" factoryName="Application" nameIsGenerated="true">
+    <option name="MAIN_CLASS_NAME" value="com.badge.democrud.backend.demo_crud_backend.DemoCrudBackendApplication" />
+    <module name="demo-crud-backend" />
+    <extension name="coverage">
+      <pattern>
+        <option name="PATTERN" value="com.badge.democrud.backend.demo_crud_backend.*" />
+        <option name="ENABLED" value="true" />
+      </pattern>
+    </extension>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
