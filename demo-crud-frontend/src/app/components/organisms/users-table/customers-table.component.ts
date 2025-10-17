@@ -119,7 +119,19 @@ export class CustomersTableComponent implements OnInit {
   }
 
   updateUser(user: User) {
-
+    this.userService.updateUser(user)
+      .subscribe({
+        next: (result) => {
+          this.getUsers(1, 10);
+        },
+        error: error => {
+          console.log("couldn't update user", error);
+        }
+      });
     this.closeModal();
+  }
+
+  createUser($event: MouseEvent) {
+    console.log($event);
   }
 }
