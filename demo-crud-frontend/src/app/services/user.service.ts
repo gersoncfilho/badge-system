@@ -40,6 +40,16 @@ export class UserService {
       )
   }
 
+  updateUser(user: User) {
+    return this.http.put<User>(`${this.apiUrl}/update/${user.id}`, user)
+      .pipe(
+        tap(_ => {
+          this.toastService.show('User updated successfully!', 'success')
+        }),
+        catchError(this.handleError)
+      );
+  }
+
   private handleError(error: HttpErrorResponse): Observable<never> {
     let errorMessage = '';
     if (error.error instanceof ErrorEvent) {
