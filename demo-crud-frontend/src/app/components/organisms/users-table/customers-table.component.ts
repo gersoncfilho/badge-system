@@ -1,25 +1,51 @@
 import {Component, OnInit, signal} from '@angular/core';
-import {PaginatedResponse} from '../../../model/UserData';
 import {UserService} from '../../../services/user.service';
-import {CurrencyPipe} from '@angular/common';
 import {User} from '../../../model/User';
 import {ModalComponent} from '../generic-modal/generic-modal.component';
 import {UserUpdateFormComponent} from '../user-update-form/user-update-form.component';
 import {GenericConfirmationModalComponent} from '../generic-confirmation-modal/generic-confirmation-modal.component';
+import {AgGridAngular} from 'ag-grid-angular';
+import type {ColDef} from 'ag-grid-community';
+import {
+  CostumersTableCustomCellComponent
+} from '../../atoms/costumers-table-custom-cell/costumers-table-custom-cell.component';
 
 @Component({
   selector: 'app-customers-table',
   standalone: true,
   imports: [
-    CurrencyPipe,
     ModalComponent,
     UserUpdateFormComponent,
-    GenericConfirmationModalComponent
+    GenericConfirmationModalComponent,
+    AgGridAngular
   ],
   templateUrl: './customers-table.component.html',
   styleUrl: './customers-table.component.scss'
 })
 export class CustomersTableComponent implements OnInit {
+
+  rowData: User[] = [];
+  colDefs: ColDef[] = [
+    {headerName: "Name", field: "name", sortable: true, flex: 1},
+    {headerName: "Email", field: "email", sortable: true, flex: 1},
+    {headerName: "Age", field: "age", sortable: true},
+    {headerName: "Balance", field: "balance", sortable: true},
+    {headerName: "Company", field: "company", sortable: true, flex: 1},
+    {
+      headerName: "",
+      field: "",
+      sortable: false,
+      cellRenderer: CostumersTableCustomCellComponent,
+      cellRendererParams: {
+        editUserCallback: (user: User) => {
+          this.editUser(user);
+        },
+        deleteUserCallback: (user: User) => {
+          this.openDeleteConfirmation(user);
+        }
+      }
+    },
+  ];
 
   isModalOpen = false;
 
@@ -28,35 +54,6 @@ export class CustomersTableComponent implements OnInit {
   userToDeleteName: string | null = null;
 
   selectedUser = signal<User | null>(null);
-
-  usersResponse: PaginatedResponse = {
-    content: [],
-    pageable: {
-      pageNumber: 0,
-      pageSize: 0,
-      offset: 0,
-      paged: false,
-      unpaged: true,
-      sort: {
-        empty: true,
-        sorted: false,
-        unsorted: true,
-      },
-    },
-    last: true,
-    totalPages: 0,
-    totalElements: 0,
-    first: true,
-    size: 0,
-    number: 0,
-    sort: {
-      empty: true,
-      sorted: false,
-      unsorted: true,
-    },
-    numberOfElements: 0,
-    empty: true,
-  };
 
   errorMessage = '';
 
@@ -70,7 +67,7 @@ export class CustomersTableComponent implements OnInit {
   private getUsers(page?: number, pageSize?: number) {
     this.userService.getAllUsers(page, pageSize).subscribe({
       next: data => {
-        this.usersResponse = data;
+        this.rowData = data.content;
       },
       error: (error) => this.errorMessage = error.message
     });
